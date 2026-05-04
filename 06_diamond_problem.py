@@ -1,0 +1,20 @@
+# 6. Diamond Problem in Multiple Inheritance
+
+class A:
+    def show(self):
+        print("A.show()")
+
+class B(A):
+    def show(self):
+        print("B.show()")
+
+class C(A):
+    def show(self):
+        print("C.show()")
+
+class D(B, C):
+    pass
+
+d = D()
+d.show()
+print("MRO:", [cls.__name__ for cls in D.__mro__])
